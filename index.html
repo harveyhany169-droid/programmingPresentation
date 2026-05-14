@@ -1,469 +1,826 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Team 13 | Cyberpunk Presentation</title>
-
+    <title>Team 13 // Dental Clinic Management System</title>
+    
     <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
-
     <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
 
     <style>
-        /* --- CYBERPUNK THEME CSS --- */
-        
-         :root {
+        :root {
             --bg-color: #050510;
             --neon-blue: #00f3ff;
             --neon-pink: #ff00ea;
             --neon-yellow: #fcee0a;
             --grid-color: rgba(0, 243, 255, 0.1);
         }
-        
-        body,
-        html {
-            margin: 0;
-            padding: 0;
-            height: 100%;
+
+        body, html {
+            margin: 0; padding: 0; height: 100%;
             background-color: var(--bg-color);
             color: #fff;
             font-family: 'Share Tech Mono', monospace;
             overflow: hidden;
-            background-image: linear-gradient(var(--grid-color) 1px, transparent 1px), linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-image: 
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
             background-size: 30px 30px;
         }
-        
+
         .container {
             display: flex;
             flex-direction: column;
             height: 100vh;
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
-            position: relative;
         }
-        /* --- HEADER & COUNTER --- */
-        
+
+        /* --- HEADER --- */
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px;
+            padding: 15px 30px;
             border-bottom: 2px solid var(--neon-blue);
-            box-shadow: 0 0 10px var(--neon-blue);
-            background: rgba(0, 0, 0, 0.7);
+            background: rgba(0, 0, 0, 0.8);
+            box-shadow: 0 0 15px var(--neon-blue);
         }
-        
+
         .team-title {
             color: var(--neon-pink);
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             text-shadow: 0 0 5px var(--neon-pink);
-            text-transform: uppercase;
         }
-        
+
         .counter {
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             color: var(--neon-yellow);
-            text-shadow: 0 0 5px var(--neon-yellow);
             border: 1px solid var(--neon-yellow);
-            padding: 5px 15px;
+            padding: 2px 15px;
         }
-        /* --- SLIDE CONTENT --- */
-        
+
+        /* --- SLIDES --- */
         main {
             flex-grow: 1;
             position: relative;
-            padding: 20px;
-            overflow: hidden;
+            padding: 10px 20px;
         }
-        
+
         .slide {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            top: 0; left: 0; width: 100%; height: 100%;
             padding: 20px;
             box-sizing: border-box;
             opacity: 0;
-            transition: opacity 0.4s ease-in-out;
-            pointer-events: none;
+            transition: opacity 0.3s;
             display: flex;
             flex-direction: column;
+            pointer-events: none;
         }
-        
-        .slide.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-        
-        .member-info {
-            font-size: 1.8rem;
+
+        .slide.active { opacity: 1; pointer-events: auto; }
+
+        .member-header {
+            font-size: 1.6rem;
             color: var(--neon-blue);
-            border-left: 5px solid var(--neon-blue);
-            padding-left: 15px;
-            margin-bottom: 20px;
             text-shadow: 0 0 5px var(--neon-blue);
+            margin-bottom: 10px;
+            border-left: 4px solid var(--neon-blue);
+            padding-left: 15px;
+            text-transform: uppercase;
         }
-        
-        .content-split {
+
+        .content-wrapper {
             display: flex;
             gap: 20px;
-            height: 70%;
+            flex: 1; 
+            min-height: 0; 
         }
-        /* Fixed the overflow issue here */
-        
-        .explanation {
+
+        .explanation-box, .code-box {
             flex: 1;
-            background: rgba(0, 243, 255, 0.05);
-            border: 1px solid var(--neon-blue);
+            border: 1px solid;
             padding: 20px;
-            font-size: 1.2rem;
-            line-height: 1.6;
-            box-shadow: inset 0 0 15px rgba(0, 243, 255, 0.2);
             overflow-y: auto;
+            background: rgba(0, 0, 0, 0.6);
         }
-        /* Custom Scrollbar for Explanation Box */
-        
-        .explanation::-webkit-scrollbar {
-            width: 8px;
-        }
-        
-        .explanation::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.5);
-        }
-        
-        .explanation::-webkit-scrollbar-thumb {
-            background: var(--neon-blue);
-            border-radius: 4px;
-        }
-        /* Code Block Styling */
-        
-        .code-block {
-            flex: 1;
-            background: #111;
-            /* Slightly lighter black for code contrast */
-            border: 1px solid var(--neon-pink);
-            overflow-y: auto;
-            box-shadow: inset 0 0 15px rgba(255, 0, 234, 0.2);
-        }
-        /* Overriding Prism.js defaults to fit the theme */
-        
-        pre[class*="language-"] {
-            background: transparent !important;
-            margin: 0 !important;
-            padding: 20px !important;
-            text-shadow: none !important;
+
+        .explanation-box {
+            border-color: var(--neon-blue);
+            box-shadow: inset 0 0 10px rgba(0, 243, 255, 0.2);
             font-size: 1.1rem;
+            line-height: 1.5;
         }
-        /* Custom Scrollbar for Code Box */
-        
-        .code-block::-webkit-scrollbar {
-            width: 8px;
+
+        .code-box {
+            border-color: var(--neon-pink);
+            box-shadow: inset 0 0 10px rgba(255, 0, 234, 0.2);
         }
-        
-        .code-block::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.5);
-        }
-        
-        .code-block::-webkit-scrollbar-thumb {
-            background: var(--neon-pink);
-            border-radius: 4px;
-        }
-        /* --- FOOTER & NAVIGATION --- */
-        
+
+        /* Scrollbars */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: var(--neon-blue); border-radius: 4px; }
+
+        /* Code Styling overrides */
+        pre[class*="language-"] { background: transparent !important; margin: 0 !important; font-size: 0.95rem; }
+
+        /* --- FOOTER --- */
         footer {
+            padding: 15px 30px;
+            background: rgba(0, 0, 0, 0.9);
+            border-top: 2px solid var(--neon-pink);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px;
-            background: rgba(0, 0, 0, 0.8);
-            border-top: 2px solid var(--neon-pink);
-            box-shadow: 0 0 10px var(--neon-pink);
         }
-        
+
         button {
             background: transparent;
             color: var(--neon-blue);
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 1.2rem;
             border: 2px solid var(--neon-blue);
-            padding: 10px 20px;
+            padding: 8px 20px;
             cursor: pointer;
-            text-transform: uppercase;
-            transition: all 0.2s;
-            box-shadow: 0 0 5px var(--neon-blue);
+            font-family: inherit;
+            font-weight: bold;
+            transition: 0.3s;
         }
-        
-        button:hover:not(:disabled) {
-            background: var(--neon-blue);
-            color: #000;
-            box-shadow: 0 0 15px var(--neon-blue);
-        }
-        
-        button:disabled {
-            border-color: #333;
-            color: #555;
-            box-shadow: none;
-            cursor: not-allowed;
-        }
-        /* Input Slider */
-        
+
+        button:hover:not(:disabled) { background: var(--neon-blue); color: #000; }
+        button:disabled { border-color: #444; color: #444; cursor: not-allowed; }
+
         input[type=range] {
             -webkit-appearance: none;
-            width: 50%;
+            width: 40%;
             background: transparent;
         }
-        
+
         input[type=range]::-webkit-slider-runnable-track {
-            width: 100%;
-            height: 8px;
-            background: #222;
-            border: 1px solid var(--neon-pink);
-            border-radius: 4px;
+            height: 6px; background: #222; border: 1px solid var(--neon-pink);
         }
-        
+
         input[type=range]::-webkit-slider-thumb {
             -webkit-appearance: none;
-            height: 24px;
-            width: 15px;
-            background: var(--neon-yellow);
-            margin-top: -9px;
-            cursor: pointer;
-            box-shadow: 0 0 10px var(--neon-yellow);
+            height: 20px; width: 12px; background: var(--neon-yellow);
+            margin-top: -8px; box-shadow: 0 0 8px var(--neon-yellow);
         }
     </style>
 </head>
-
 <body>
 
-    <div class="container">
-        <header>
-            <div class="team-title">SYS.INIT // TEAM 13</div>
-            <div class="counter" id="slide-counter">1 / 4</div>
-        </header>
+<div class="container">
+    <header>
+        <div class="team-title">PROJECT: DENTAL_OS // TEAM_13</div>
+        <div class="counter" id="slide-counter">1 / 15</div>
+    </header>
 
-        <main>
-            <div class="slide active" id="slide-1">
-                <div class="member-info">
-                    OPERATIVE: Fady Ramy Adel [2200811] <br> SECTOR: Core OOP & Inheritance
+    <main id="main-content">
+        <div class="slide active">
+            <div class="member-header">OPERATIVE: FADY RAMY [2200811] // BASE_ARCHITECTURE</div>
+            <div class="content-wrapper">
+                <div class="explanation-box">
+                    <h3 style="color: var(--neon-yellow)">The Foundation: Abstract Class</h3>
+                    <p>Our system starts with the <code>Person</code> class. This satisfies the project requirement to use an <b>Abstract Superclass</b>.</p>
+                    <ul>
+                        <li><b>Abstraction:</b> A clinic doesn't have a "generic person." It has Doctors and Patients. Making this class abstract prevents meaningless instantiation.</li>
+                        <li><b>Encapsulation:</b> We use private fields for ID, Name, and Contact, forcing data access through secure getters.</li>
+                        <li><b>Abstract Method:</b> <code>getRole()</code> forces subclasses to explicitly define their identity, enabling polymorphism.</li>
+                    </ul>
                 </div>
-                <div class="content-split">
-                    <div class="explanation">
-                        <h3 style="color: var(--neon-pink)">Objective: Establish the Foundation</h3>
-                        <p>To follow the required OOP paradigms, we constructed a robust base architecture using Inheritance and Abstraction.</p>
-                        <ul>
-                            <li><b>Abstract Superclass:</b> Created the <code>Person</code> class to encapsulate shared data (ID, Name, Contact). It cannot be instantiated directly.</li>
-                            <li><b>Inheritance:</b> Both <code>Patient</code> and <code>Doctor</code> inherit from <code>Person</code>, gaining its attributes while adding their specific traits (Medical History vs. Specialization).</li>
-                            <li><b>Polymorphism:</b> The abstract <code>getRole()</code> method guarantees that subclasses define their own identity.</li>
-                        </ul>
-                    </div>
-                    <div class="code-block">
-                        <pre><code class="language-java">public abstract class Person {
+                <div class="code-box">
+<pre><code class="language-java">package models;
+
+public abstract class Person {
     private int id;
     private String name;
-    
-    // Encapsulation applied
-    public Person(int id, String name) {
+    private String contactInfo;
+
+    public Person(int id, String name, String contactInfo) {
         this.id = id;
         this.name = name;
+        this.contactInfo = contactInfo;
     }
+
+    public int getId() { return id; }
+    public String getName() { return name; }
+    public String getContactInfo() { return contactInfo; }
+
     public abstract String getRole(); 
-}
+}</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="member-header">OPERATIVE: FADY RAMY [2200811] // CONCRETE_MODELS</div>
+            <div class="content-wrapper">
+                <div class="explanation-box">
+                    <h3 style="color: var(--neon-yellow)">Inheritance in Action</h3>
+                    <p>We extend the <code>Person</code> class to create our primary system actors: <code>Doctor</code> and <code>Patient</code>.</p>
+                    <ul>
+                        <li><b>Super Constructor:</b> We call <code>super()</code> to initialize the parent fields, heavily reducing code redundancy.</li>
+                        <li><b>Specialization:</b> <code>Doctor</code> adds a <code>specialization</code> attribute, while <code>Patient</code> adds <code>medicalHistory</code>.</li>
+                        <li><b>Polymorphism:</b> Both classes override <code>getRole()</code>.</li>
+                    </ul>
+                </div>
+                <div class="code-box">
+<pre><code class="language-java">package models;
 
 public class Doctor extends Person {
     private String specialization;
 
-    public Doctor(int id, String name, String spec) {
-        super(id, name);
-        this.specialization = spec;
+    public Doctor(int id, String name, String contactInfo, String specialization) {
+        super(id, name, contactInfo);
+        this.specialization = specialization;
     }
-    
+
+    public String getSpecialization() { return specialization; }
+
     @Override
-    public String getRole() { 
-        return "Doctor"; 
+    public String getRole() { return "Doctor"; }
+}
+
+public class Patient extends Person implements Comparable&lt;Patient&gt; {
+    private String medicalHistory;
+
+    public Patient(int id, String name, String contactInfo, String medicalHistory) {
+        super(id, name, contactInfo);
+        this.medicalHistory = medicalHistory;
     }
+
+    public String getMedicalHistory() { return medicalHistory; }
+
+    @Override
+    public String getRole() { return "Patient"; }
+    // compareTo method shown on next slide...
 }</code></pre>
-                    </div>
                 </div>
             </div>
+        </div>
 
-            <div class="slide" id="slide-2">
-                <div class="member-info">
-                    OPERATIVE: Harvey Hany Makram [2100914] <br> SECTOR: Interfaces & Generic Sorting
+        <div class="slide">
+            <div class="member-header">OPERATIVE: FADY RAMY [2200811] // GENERIC_SORTING</div>
+            <div class="content-wrapper">
+                <div class="explanation-box">
+                    <h3 style="color: var(--neon-yellow)">The Comparable Interface</h3>
+                    <p>To strictly fulfill the project requirement for <b>Generic Sorting</b>, the <code>Patient</code> class implements the <code>Comparable&lt;Patient&gt;</code> interface.</p>
+                    <ul>
+                        <li><b>compareTo Method:</b> We override this method to dictate how the Java collections engine should order Patient objects.</li>
+                        <li><b>Alphabetical Sorting:</b> By evaluating `getName().compareToIgnoreCase(...)`, we ensure that any list of patients can be instantly alphabetized.</li>
+                    </ul>
                 </div>
-                <div class="content-split">
-                    <div class="explanation">
-                        <h3 style="color: var(--neon-pink)">Objective: Implement Grading Requirements</h3>
-                        <p>This module secures the points for Interface usage and the mandatory Generic Sort functionality.</p>
-                        <ul>
-                            <li><b>Interface Requirement:</b> We implemented the <code>Payable</code> interface to decouple fee calculation logic. The <code>Appointment</code> class implements this to calculate session costs dynamically.</li>
-                            <li><b>Generic Sort:</b> The bold entity requirement was fulfilled by making the <code>Patient</code> class implement <code>Comparable&lt;Patient&gt;</code>.</li>
-                            <li><b>Polymorphic Sorting:</b> By overriding the <code>compareTo</code> method, we enabled alphabetical sorting of the entire patient registry using <code>Collections.sort()</code>.</li>
-                        </ul>
-                    </div>
-                    <div class="code-block">
-                        <pre><code class="language-java">// 1. Interface implementation
+                <div class="code-box">
+<pre><code class="language-java">// Inside models/Patient.java
+
+    // ... (constructor and fields from previous slide) ...
+
+    @Override
+    public int compareTo(Patient other) {
+        // Implements the generic sort requirement. 
+        // Automatically sorts patients alphabetically by name.
+        return this.getName().compareToIgnoreCase(other.getName());
+    }
+
+    @Override
+    public String toString() {
+        return "Patient [ID: " + getId() + ", Name: " + getName() + "]";
+    }
+}</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="member-header">OPERATIVE: ABANOUB MEDHAT [2200588] // INTERFACES_PHARMACY</div>
+            <div class="content-wrapper">
+                <div class="explanation-box">
+                    <h3 style="color: var(--neon-yellow)">Decoupling with Interfaces</h3>
+                    <p>We created the `Payable` interface to fulfill the rubric requirement and cleanly manage clinic revenue.</p>
+                    <ul>
+                        <li><b>Prescription Class:</b> Represents the clinic pharmacy. Since every drug has a cost, it implements `Payable`.</li>
+                        <li><b>Abstraction Benefit:</b> The accounting system doesn't need to know if an item is a consultation or a drug; it just knows it can call <code>calculateFee()</code>.</li>
+                    </ul>
+                </div>
+                <div class="code-box">
+<pre><code class="language-java">package models;
+
 public interface Payable {
     double calculateFee();
 }
 
-// 2. Generic Sort implementation
-public class Patient extends Person 
-       implements Comparable&lt;Patient&gt; {
-    
-    private String medicalHistory;
+public class Prescription implements Payable {
+    private String medication;
+    private String dosage;
+    private double cost;
+
+    public Prescription(String medication, String dosage, double cost) {
+        this.medication = medication;
+        this.dosage = dosage;
+        this.cost = cost;
+    }
+
+    public String getMedication() { return medication; }
+    public String getDosage() { return dosage; }
 
     @Override
-    public int compareTo(Patient other) {
-        // Sorts alphabetically by name
-        return this.getName()
-            .compareToIgnoreCase(other.getName());
-    }
+    public double calculateFee() { return cost; }
 }</code></pre>
-                    </div>
                 </div>
             </div>
+        </div>
 
-            <div class="slide" id="slide-3">
-                <div class="member-info">
-                    OPERATIVE: Abanoub Medhat Raouf [2200588] <br> SECTOR: Controllers & Exception Handling
+        <div class="slide">
+            <div class="member-header">OPERATIVE: ABANOUB MEDHAT [2200588] // CORE_AGGREGATION</div>
+            <div class="content-wrapper">
+                <div class="explanation-box">
+                    <h3 style="color: var(--neon-yellow)">Appointment Aggregation</h3>
+                    <p>The <code>Appointment</code> class is the operational heart of the system. It uses **Aggregation** to bring objects together.</p>
+                    <ul>
+                        <li><b>Object Linking:</b> A single appointment links exactly one `Patient`, one `Doctor`, and a specific time slot.</li>
+                        <li><b>Data Collections:</b> It contains an internal `ArrayList` of `Prescription` objects, allowing doctors to issue multiple medications per visit.</li>
+                    </ul>
                 </div>
-                <div class="content-split">
-                    <div class="explanation">
-                        <h3 style="color: var(--neon-pink)">Objective: System Logic & Safety</h3>
-                        <p>This sector manages the core logic of the clinic, linking objects together and intercepting invalid operations to satisfy the Exception Handling rubric.</p>
-                        <ul>
-                            <li><b>Data Management:</b> The <code>ClinicController</code> acts as the brain, maintaining <code>List</code> collections for Patients, Doctors, and Appointments.</li>
-                            <li><b>Custom Exceptions:</b> Created <code>ScheduleConflictException</code>, thrown when a booking overlaps with an existing time slot for a specific doctor.</li>
-                            <li><b>Validation:</b> The <code>bookAppointment</code> method iterates through existing records to prevent double-booking, ensuring system integrity.</li>
-                        </ul>
-                    </div>
-                    <div class="code-block">
-                        <pre><code class="language-java">// Custom Exception Class
+                <div class="code-box">
+<pre><code class="language-java">package models;
+import java.util.ArrayList;
+import java.util.List;
+
+public class Appointment implements Payable {
+    private Patient patient;
+    private Doctor doctor;
+    private String timeSlot;
+    private double baseFee;
+    private List&lt;Prescription&gt; prescriptions; // Aggregation
+
+    public Appointment(Patient patient, Doctor doctor, String timeSlot, double baseFee) {
+        this.patient = patient;
+        this.doctor = doctor;
+        this.timeSlot = timeSlot;
+        this.baseFee = baseFee;
+        this.prescriptions = new ArrayList&lt;&gt;();
+    }
+
+    public Doctor getDoctor() { return doctor; }
+    public Patient getPatient() { return patient; }
+    public String getTimeSlot() { return timeSlot; }
+    public List&lt;Prescription&gt; getPrescriptions() { return prescriptions; }
+
+    public void addPrescription(Prescription p) { prescriptions.add(p); }
+    public int getPrescriptionCount() { return prescriptions.size(); }
+    // calculateFee() method shown on next slide...
+}</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="member-header">OPERATIVE: ABANOUB MEDHAT [2200588] // FINANCIAL_LOGIC</div>
+            <div class="content-wrapper">
+                <div class="explanation-box">
+                    <h3 style="color: var(--neon-yellow)">Dynamic Revenue Calculation</h3>
+                    <p>This method completes the `Payable` interface contract for the <code>Appointment</code> class.</p>
+                    <ul>
+                        <li><b>Business Logic:</b> We apply polymorphic logic based on the Doctor's specialization (Surgeons cost 50% more).</li>
+                        <li><b>Deep Calculation:</b> We loop through the internal prescription list and use the `Payable` interface to dynamically sum the total cost of the visit.</li>
+                    </ul>
+                </div>
+                <div class="code-box">
+<pre><code class="language-java">// Inside models/Appointment.java
+
+    @Override
+    public double calculateFee() {
+        double total = baseFee;
+        
+        // Example of business logic based on object state
+        if (doctor.getSpecialization().equalsIgnoreCase("Surgeon")) {
+            total = baseFee * 1.5; 
+        }
+        
+        // Polymorphic interface usage
+        for (Prescription p : prescriptions) {
+            total += p.calculateFee();
+        }
+        
+        return total;
+    }
+
+    @Override
+    public String toString() {
+        return "Apt: " + patient.getName() + " with Dr. " + doctor.getName() + " at " + timeSlot;
+    }
+}</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="member-header">OPERATIVE: HARVEY HANY [2100914] // EXCEPTION_ARCHITECTURE</div>
+            <div class="content-wrapper">
+                <div class="explanation-box">
+                    <h3 style="color: var(--neon-yellow)">Custom Exception Classes</h3>
+                    <p>To fully secure the **Exception Handling** rubric point, we defined two distinct security alarms for the system.</p>
+                    <ul>
+                        <li><b>ScheduleConflictException:</b> Protects against double-booking a specific doctor's time slot.</li>
+                        <li><b>InvalidInputException:</b> Protects against bad data formatting (like letters in a phone number) from hitting the database arrays.</li>
+                    </ul>
+                </div>
+                <div class="code-box">
+<pre><code class="language-java">package exceptions;
+
+// Triggered during logical overlap errors
 public class ScheduleConflictException extends Exception {
-    public ScheduleConflictException(String msg) {
-        super(msg);
+    public ScheduleConflictException(String message) {
+        super(message);
     }
 }
 
-// Controller Logic
-public void bookAppointment(Patient p, Doctor d, String time) 
-       throws ScheduleConflictException {
-       
-    for (Appointment apt : appointments) {
-        if (apt.getDoctor().getId() == d.getId() 
-            && apt.getTimeSlot().equals(time)) {
-            throw new ScheduleConflictException(
-                "Doctor already booked at " + time);
-        }
+// Triggered when Regex validation fails
+public class InvalidInputException extends Exception {
+    public InvalidInputException(String message) {
+        super(message);
     }
-    appointments.add(new Appointment(p, d, time));
 }</code></pre>
-                    </div>
                 </div>
             </div>
+        </div>
 
-            <div class="slide" id="slide-4">
-                <div class="member-info">
-                    OPERATIVE: Ziad Shady Mohieeldien [2100305] <br> SECTOR: UI & JUnit Testing (Bonus)
+        <div class="slide">
+            <div class="member-header">OPERATIVE: HARVEY HANY [2100914] // CONTROLLER_STATE</div>
+            <div class="content-wrapper">
+                <div class="explanation-box">
+                    <h3 style="color: var(--neon-yellow)">The Brain: ClinicController</h3>
+                    <p>The `ClinicController` holds the system's active memory and data structures.</p>
+                    <ul>
+                        <li><b>Data Lists:</b> Utilizes `ArrayList` to manage records for Patients, Doctors, and Appointments.</li>
+                        <li><b>Seeding Data:</b> We inject dummy doctors into the system at boot to allow immediate usage of the UI.</li>
+                        <li><b>Data Retrieval:</b> We implement <code>Collections.sort()</code> on the patient list before sending it to the UI, proving the Generic Sort functionality.</li>
+                    </ul>
                 </div>
-                <div class="content-split">
-                    <div class="explanation">
-                        <h3 style="color: var(--neon-pink)">Objective: Interaction & Quality Assurance</h3>
-                        <p>The final layer connects the user to the system via UI and secures the bonus grade through automated unit testing.</p>
-                        <ul>
-                            <li><b>User Interface:</b> Developed a Swing-based GUI with <code>JTabbedPane</code> to separate Dashboard, Patient Registry, and Scheduling. It connects directly to the Controller to render data.</li>
-                            <li><b>Error UI:</b> Exceptions from the controller are caught and displayed to the user via <code>JOptionPane</code> error dialogs.</li>
-                            <li><b>JUnit Bonus:</b> Wrote standard Unit Tests to automatically verify that the Generic Sorting logic and Patient initialization function exactly as intended.</li>
-                        </ul>
-                    </div>
-                    <div class="code-block">
-                        <pre><code class="language-java">// JUnit 4 Testing Example
+                <div class="code-box">
+<pre><code class="language-java">package controllers;
+
+import models.*;
+import exceptions.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.regex.Pattern;
+
+public class ClinicController {
+    private List&lt;Patient&gt; patients;
+    private List&lt;Doctor&gt; doctors;
+    private List&lt;Appointment&gt; appointments;
+
+    public ClinicController() {
+        patients = new ArrayList&lt;&gt;();
+        doctors = new ArrayList&lt;&gt;();
+        appointments = new ArrayList&lt;&gt;();
+        
+        doctors.add(new Doctor(101, "Smith", "555-0101", "Orthodontist"));
+        doctors.add(new Doctor(102, "Jones", "555-0102", "Surgeon"));
+    }
+
+    public List&lt;Doctor&gt; getDoctors() { return doctors; }
+    public List&lt;Appointment&gt; getAppointments() { return appointments; }
+
+    public List&lt;Patient&gt; getSortedPatients() {
+        Collections.sort(patients); // Applies Generic Sort
+        return patients;
+    }</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="member-header">OPERATIVE: HARVEY HANY [2100914] // CONTROLLER_VALIDATION</div>
+            <div class="content-wrapper">
+                <div class="explanation-box">
+                    <h3 style="color: var(--neon-yellow)">Input Gatekeeper: Regex</h3>
+                    <p>Before any patient is added to the database array, the Controller intercepts the data.</p>
+                    <ul>
+                        <li><b>Regex Protocol:</b> The string <code>^[0-9+\\-() ]{7,15}$</code> forces phone numbers to contain only acceptable digits and symbols within a strict length.</li>
+                        <li><b>Exception Throwing:</b> If the `Pattern` fails, we instantly throw the `InvalidInputException` upward, preventing corruption.</li>
+                    </ul>
+                </div>
+                <div class="code-box">
+<pre><code class="language-java">// Inside ClinicController.java
+
+    public void addPatient(Patient p) throws InvalidInputException {
+        // Regex: Requires 7-15 chars, mostly numbers/dashes/plus signs
+        String phoneRegex = "^[0-9+\\-() ]{7,15}$";
+        
+        if (!Pattern.matches(phoneRegex, p.getContactInfo())) {
+            throw new InvalidInputException("Invalid contact format.");
+        }
+        patients.add(p);
+    }
+
+    public void removePatient(Patient p) {
+        patients.remove(p);
+    }
+    
+    public void removeAppointment(Appointment apt) {
+        appointments.remove(apt);
+    }</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="member-header">OPERATIVE: HARVEY HANY [2100914] // CONTROLLER_LOGIC</div>
+            <div class="content-wrapper">
+                <div class="explanation-box">
+                    <h3 style="color: var(--neon-yellow)">Conflict Detection Engine</h3>
+                    <p>This is the system's most complex logical operation: booking an appointment.</p>
+                    <ul>
+                        <li><b>Phase 1: Format Check:</b> Uses Regex to ensure time is written properly (e.g., "10:30 AM").</li>
+                        <li><b>Phase 2: Conflict Loop:</b> Iterates through all existing appointments. If the requested doctor is already active at the exact requested time, it trips the <code>ScheduleConflictException</code>.</li>
+                        <li><b>Phase 3: Initialization:</b> Only if both checks pass does the object get created.</li>
+                    </ul>
+                </div>
+                <div class="code-box">
+<pre><code class="language-java">// Inside ClinicController.java
+
+    public void bookAppointment(Patient patient, Doctor doctor, String timeSlot) 
+           throws ScheduleConflictException, InvalidInputException {
+        
+        // Strict Time Regex Check
+        String timeRegex = "^(0?[1-9]|1[0-2]):[0-5][0-9] [AP]M$";
+        if (!Pattern.matches(timeRegex, timeSlot.toUpperCase())) {
+            throw new InvalidInputException("Invalid time format. Use 'HH:MM AM/PM'.");
+        }
+
+        // Overlap Detection Loop
+        for (Appointment apt : appointments) {
+            if (apt.getDoctor().getId() == doctor.getId() && 
+                apt.getTimeSlot().equalsIgnoreCase(timeSlot)) {
+                
+                throw new ScheduleConflictException("Dr. " + doctor.getName() + 
+                                                    " is already booked at " + timeSlot);
+            }
+        }
+        
+        appointments.add(new Appointment(patient, doctor, timeSlot.toUpperCase(), 100.0));
+    }
+} // End of ClinicController</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="member-header">OPERATIVE: HARVEY HANY [2100914] // UI_ARCHITECTURE</div>
+            <div class="content-wrapper">
+                <div class="explanation-box">
+                    <h3 style="color: var(--neon-yellow)">Java Swing: The Shell</h3>
+                    <p>The `ClinicUI` class links the user to the controller using Java Swing components.</p>
+                    <ul>
+                        <li><b>JTabbedPane:</b> We utilize tabs to cleanly separate Dashboard, Patients, Appointments, and Prescriptions.</li>
+                        <li><b>Native Look:</b> We invoke `UIManager.getSystemLookAndFeelClassName()` to ensure the UI looks correct regardless of the operating system.</li>
+                    </ul>
+                </div>
+                <div class="code-box">
+<pre><code class="language-java">package ui;
+
+import controllers.ClinicController;
+import models.*;
+import exceptions.*;
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableRowSorter;
+import java.awt.*;
+import java.net.URL;
+
+public class ClinicUI extends JFrame {
+    private ClinicController controller;
+    private DefaultTableModel patientTableModel, appointmentTableModel, prescriptionTableModel;
+    private JLabel revenueLabel;
+    private JComboBox&lt;String&gt; patientCombo, prescriptionAptCombo; 
+
+    public ClinicUI() {
+        controller = new ClinicController();
+        try { UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName()); } 
+        catch (Exception e) { e.printStackTrace(); }
+
+        setTitle("Oasis Dental Clinic Management");
+        setSize(900, 650);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+
+        JTabbedPane tabs = new JTabbedPane();
+        tabs.addTab("🏠 Dashboard", createDashboardPanel());
+        // ... Adds other panels ...
+        add(tabs);
+    }
+    // createDashboardPanel uses standard ImageIcons and BorderLayout...</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="member-header">OPERATIVE: HARVEY HANY [2100914] // UI_PATIENT_PANEL</div>
+            <div class="content-wrapper">
+                <div class="explanation-box">
+                    <h3 style="color: var(--neon-yellow)">Patient Management View</h3>
+                    <p>This code constructs the Data Entry and Data Table for the Patient Registry.</p>
+                    <ul>
+                        <li><b>Security:</b> The `DefaultTableModel` prevents users from double-clicking and editing database cells directly.</li>
+                        <li><b>TableRowSorter:</b> We attach an Excel-style sorter to allow users to click headers and arrange the visual data ascending/descending.</li>
+                    </ul>
+                </div>
+                <div class="code-box">
+<pre><code class="language-java">// Inside ClinicUI.java
+
+    private JPanel createPatientPanel() {
+        JPanel panel = new JPanel(new BorderLayout(10, 10));
+        JPanel formPanel = new JPanel(new GridLayout(6, 1, 5, 5));
+        
+        JTextField nameF = new JTextField(); JTextField contactF = new JTextField();
+        JButton addBtn = new JButton("➕ Add Patient");
+
+        // Read-Only Table Model Construction
+        String[] cols = {"ID", "Name", "Contact", "History"};
+        patientTableModel = new DefaultTableModel(cols, 0) {
+            @Override public boolean isCellEditable(int r, int c) { return false; } 
+        };
+        
+        JTable patientTable = new JTable(patientTableModel);
+        patientTable.setRowSorter(new TableRowSorter&lt;&gt;(patientTableModel)); // Sort logic
+        JScrollPane scrollPane = new JScrollPane(patientTable);
+        
+        JButton removeBtn = new JButton("🗑️ Remove Selected");
+
+        // Action Listeners shown in Event Handling slide...
+
+        panel.add(formPanel, BorderLayout.WEST);
+        panel.add(scrollPane, BorderLayout.CENTER);
+        return panel;
+    }</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="member-header">OPERATIVE: ZIAD SHADY [2100305] // UI_SCHEDULING</div>
+            <div class="content-wrapper">
+                <div class="explanation-box">
+                    <h3 style="color: var(--neon-yellow)">Scheduling & Pharmacy Panels</h3>
+                    <p>The Appointment and Prescription panels utilize dynamic Dropdown lists to link records.</p>
+                    <ul>
+                        <li><b>Dynamic Links:</b> The `patientCombo` Box dynamically pulls names from the Controller's verified database.</li>
+                        <li><b>Polymorphic Display:</b> The Appointment Table calculates and prints the dynamic base fee, while the Prescription Table prints individual drug costs.</li>
+                    </ul>
+                </div>
+                <div class="code-box">
+<pre><code class="language-java">// Snippets from createAppointmentPanel and createPrescriptionPanel
+    
+    // Creating the Dropdowns
+    patientCombo = new JComboBox&lt;&gt;(); 
+    JComboBox&lt;String&gt; doctorCombo = new JComboBox&lt;&gt;();
+    for (Doctor d : controller.getDoctors()) { 
+        doctorCombo.addItem(d.getName() + " (" + d.getSpecialization() + ")"); 
+    }
+
+    // Prescription Table Model
+    String[] rxCols = {"Patient", "Date/Time", "Medication", "Dosage", "Cost ($)"};
+    prescriptionTableModel = new DefaultTableModel(rxCols, 0) {
+        @Override public boolean isCellEditable(int r, int c) { return false; }
+    };
+    JTable rxTable = new JTable(prescriptionTableModel);
+    rxTable.setRowSorter(new TableRowSorter&lt;&gt;(prescriptionTableModel));
+
+    JButton issueBtn = new JButton("💊 Issue Medication");
+    // Action Listeners on next slide...</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="member-header">OPERATIVE: ZIAD SHADY [2100305] // UI_EVENT_SYNC</div>
+            <div class="content-wrapper">
+                <div class="explanation-box">
+                    <h3 style="color: var(--neon-yellow)">Event Listeners & Main Engine</h3>
+                    <p>This code catches the UI inputs, commands the Controller, and gracefully handles Exceptions.</p>
+                    <ul>
+                        <li><b>Exception Traps:</b> Try/Catch blocks surround system calls. If an Exception is thrown, it pops up as a <code>JOptionPane</code> instead of crashing the system.</li>
+                        <li><b>Data Sync:</b> The `refresh` methods wipe the tables and rebuild them from the Controller's pure data, ensuring absolute consistency.</li>
+                        <li><b>Main Thread:</b> We execute the app inside `SwingUtilities.invokeLater` for thread safety.</li>
+                    </ul>
+                </div>
+                <div class="code-box">
+<pre><code class="language-java">// Inside ClinicUI.java Action Listeners
+    bookBtn.addActionListener(e -> {
+        try {
+            Patient p = controller.getSortedPatients().get(patientCombo.getSelectedIndex()); 
+            Doctor d = controller.getDoctors().get(doctorCombo.getSelectedIndex());
+            
+            controller.bookAppointment(p, d, timeField.getText()); // Can throw exception!
+            refreshAppointmentTable(); 
+            updateRevenue();
+        } catch (Exception ex) {
+            // Traps InvalidInputException and ScheduleConflictException
+            JOptionPane.showMessageDialog(panel, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    });
+
+// Main.java
+public class Main {
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            new ui.ClinicUI().setVisible(true);
+        });
+    }
+}</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="member-header">OPERATIVE: ZIAD SHADY [2100305] // JUNIT_TESTING</div>
+            <div class="content-wrapper">
+                <div class="explanation-box">
+                    <h3 style="color: var(--neon-yellow)">Quality Assurance: Unit Tests</h3>
+                    <p>To secure the <b>JUnit Bonus Grade</b>, we wrote an automated test suite verifying core system logic offline.</p>
+                    <ul>
+                        <li><b>@Before:</b> Initializes the test environment, generating dummy patients before every execution.</li>
+                        <li><b>@Test:</b> Triggers the Generic Sort requirement (`Collections.sort()`).</li>
+                        <li><b>Assertions:</b> We strictly verify that "Alice" automatically relocates to index 0, proving our alphabetical CompareTo logic works flawlessly.</li>
+                    </ul>
+                </div>
+                <div class="code-box">
+<pre><code class="language-java">package tests;
+import models.Patient;
+import org.junit.Before;
 import org.junit.Test;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import static org.junit.Assert.*;
 
 public class PatientTest {
-    
+    private Patient patient1, patient2;
+
+    @Before
+    public void setUp() { 
+        patient1 = new Patient(1, "Zane", "55", "None");
+        patient2 = new Patient(2, "Alice", "55", "None");
+    }
+
     @Test
-    public void testGenericSorting() { 
-        List&lt;Patient&gt; list = new ArrayList&lt;&gt;();
-        list.add(new Patient(1, "Zane"));
-        list.add(new Patient(2, "Alice"));
+    public void testPatientGenericSorting() { 
+        List&lt;Patient&gt; patients = new ArrayList&lt;&gt;();
+        patients.add(patient1); patients.add(patient2);
         
-        Collections.sort(list); // Trigger compareTo
+        Collections.sort(patients); // Triggers Comparable logic
         
-        // Asserts Alice moved to index 0
-        assertEquals("Alice", list.get(0).getName());
+        // Asserts Alice is now first
+        assertEquals("Alice", patients.get(0).getName());
     }
 }</code></pre>
-                    </div>
                 </div>
             </div>
-        </main>
+        </div>
+    </main>
 
-        <footer>
-            <button id="prev-btn" disabled>&lt; SYS.PREV</button>
-            <input type="range" id="slide-slider" min="1" max="4" value="1">
-            <button id="next-btn">SYS.NEXT &gt;</button>
-        </footer>
-    </div>
+    <footer>
+        <button id="prev-btn" disabled>&lt; SYS.PREV</button>
+        <input type="range" id="slide-slider" min="1" max="15" value="1">
+        <button id="next-btn">SYS.NEXT &gt;</button>
+    </footer>
+</div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
 
-    <script>
-        const totalSlides = 4;
-        let currentSlide = 1;
+<script>
+    const totalSlides = 15;
+    let currentSlide = 1;
 
-        const prevBtn = document.getElementById('prev-btn');
-        const nextBtn = document.getElementById('next-btn');
-        const slider = document.getElementById('slide-slider');
-        const counterText = document.getElementById('slide-counter');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const slider = document.getElementById('slide-slider');
+    const counterText = document.getElementById('slide-counter');
+    const slides = document.querySelectorAll('.slide');
 
-        function updatePresentation() {
-            // Hide all slides
-            document.querySelectorAll('.slide').forEach(slide => {
-                slide.classList.remove('active');
-            });
-
-            // Show current slide
-            document.getElementById(`slide-${currentSlide}`).classList.add('active');
-
-            // Update UI elements
-            counterText.textContent = `${currentSlide} / ${totalSlides}`;
-            slider.value = currentSlide;
-
-            // Manage button states
-            prevBtn.disabled = currentSlide === 1;
-            nextBtn.disabled = currentSlide === totalSlides;
-        }
-
-        // Event Listeners for Buttons
-        prevBtn.addEventListener('click', () => {
-            if (currentSlide > 1) {
-                currentSlide--;
-                updatePresentation();
-            }
+    function updatePresentation() {
+        slides.forEach((s, index) => {
+            s.classList.toggle('active', index + 1 === currentSlide);
         });
 
-        nextBtn.addEventListener('click', () => {
-            if (currentSlide < totalSlides) {
-                currentSlide++;
-                updatePresentation();
-            }
-        });
+        counterText.textContent = `${currentSlide} / ${totalSlides}`;
+        slider.value = currentSlide;
 
-        // Event Listener for Slider
-        slider.addEventListener('input', (e) => {
-            currentSlide = parseInt(e.target.value);
-            updatePresentation();
-        });
+        prevBtn.disabled = currentSlide === 1;
+        nextBtn.disabled = currentSlide === totalSlides;
+    }
 
-        // Initialize
-        updatePresentation();
-    </script>
+    prevBtn.addEventListener('click', () => { if(currentSlide > 1) { currentSlide--; updatePresentation(); } });
+    nextBtn.addEventListener('click', () => { if(currentSlide < totalSlides) { currentSlide++; updatePresentation(); } });
+    slider.addEventListener('input', (e) => { currentSlide = parseInt(e.target.value); updatePresentation(); });
+
+    updatePresentation();
+</script>
 
 </body>
-
 </html>
