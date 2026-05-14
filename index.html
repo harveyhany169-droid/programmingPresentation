@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team 13 | Cyberpunk Presentation</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+
+    <style>
+        /* --- CYBERPUNK THEME CSS --- */
+        
+         :root {
+            --bg-color: #050510;
+            --neon-blue: #00f3ff;
+            --neon-pink: #ff00ea;
+            --neon-yellow: #fcee0a;
+            --grid-color: rgba(0, 243, 255, 0.1);
+        }
+        
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            background-color: var(--bg-color);
+            color: #fff;
+            font-family: 'Share Tech Mono', monospace;
+            overflow: hidden;
+            background-image: linear-gradient(var(--grid-color) 1px, transparent 1px), linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+        /* --- HEADER & COUNTER --- */
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 2px solid var(--neon-blue);
+            box-shadow: 0 0 10px var(--neon-blue);
+            background: rgba(0, 0, 0, 0.7);
+        }
+        
+        .team-title {
+            color: var(--neon-pink);
+            font-size: 1.5rem;
+            text-shadow: 0 0 5px var(--neon-pink);
+            text-transform: uppercase;
+        }
+        
+        .counter {
+            font-size: 1.5rem;
+            color: var(--neon-yellow);
+            text-shadow: 0 0 5px var(--neon-yellow);
+            border: 1px solid var(--neon-yellow);
+            padding: 5px 15px;
+        }
+        /* --- SLIDE CONTENT --- */
+        
+        main {
+            flex-grow: 1;
+            position: relative;
+            padding: 20px;
+            overflow: hidden;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            box-sizing: border-box;
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .slide.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        .member-info {
+            font-size: 1.8rem;
+            color: var(--neon-blue);
+            border-left: 5px solid var(--neon-blue);
+            padding-left: 15px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 5px var(--neon-blue);
+        }
+        
+        .content-split {
+            display: flex;
+            gap: 20px;
+            height: 70%;
+        }
+        /* Fixed the overflow issue here */
+        
+        .explanation {
+            flex: 1;
+            background: rgba(0, 243, 255, 0.05);
+            border: 1px solid var(--neon-blue);
+            padding: 20px;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            box-shadow: inset 0 0 15px rgba(0, 243, 255, 0.2);
+            overflow-y: auto;
+        }
+        /* Custom Scrollbar for Explanation Box */
+        
+        .explanation::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .explanation::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        .explanation::-webkit-scrollbar-thumb {
+            background: var(--neon-blue);
+            border-radius: 4px;
+        }
+        /* Code Block Styling */
+        
+        .code-block {
+            flex: 1;
+            background: #111;
+            /* Slightly lighter black for code contrast */
+            border: 1px solid var(--neon-pink);
+            overflow-y: auto;
+            box-shadow: inset 0 0 15px rgba(255, 0, 234, 0.2);
+        }
+        /* Overriding Prism.js defaults to fit the theme */
+        
+        pre[class*="language-"] {
+            background: transparent !important;
+            margin: 0 !important;
+            padding: 20px !important;
+            text-shadow: none !important;
+            font-size: 1.1rem;
+        }
+        /* Custom Scrollbar for Code Box */
+        
+        .code-block::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .code-block::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        .code-block::-webkit-scrollbar-thumb {
+            background: var(--neon-pink);
+            border-radius: 4px;
+        }
+        /* --- FOOTER & NAVIGATION --- */
+        
+        footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            border-top: 2px solid var(--neon-pink);
+            box-shadow: 0 0 10px var(--neon-pink);
+        }
+        
+        button {
+            background: transparent;
+            color: var(--neon-blue);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.2rem;
+            border: 2px solid var(--neon-blue);
+            padding: 10px 20px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.2s;
+            box-shadow: 0 0 5px var(--neon-blue);
+        }
+        
+        button:hover:not(:disabled) {
+            background: var(--neon-blue);
+            color: #000;
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+        
+        button:disabled {
+            border-color: #333;
+            color: #555;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+        /* Input Slider */
+        
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 50%;
+            background: transparent;
+        }
+        
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            background: #222;
+            border: 1px solid var(--neon-pink);
+            border-radius: 4px;
+        }
+        
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 15px;
+            background: var(--neon-yellow);
+            margin-top: -9px;
+            cursor: pointer;
+            box-shadow: 0 0 10px var(--neon-yellow);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <div class="team-title">SYS.INIT // TEAM 13</div>
+            <div class="counter" id="slide-counter">1 / 4</div>
+        </header>
+
+        <main>
+            <div class="slide active" id="slide-1">
+                <div class="member-info">
+                    OPERATIVE: Fady Ramy Adel [2200811] <br> SECTOR: Core OOP & Inheritance
+                </div>
+                <div class="content-split">
+                    <div class="explanation">
+                        <h3 style="color: var(--neon-pink)">Objective: Establish the Foundation</h3>
+                        <p>To follow the required OOP paradigms, we constructed a robust base architecture using Inheritance and Abstraction.</p>
+                        <ul>
+                            <li><b>Abstract Superclass:</b> Created the <code>Person</code> class to encapsulate shared data (ID, Name, Contact). It cannot be instantiated directly.</li>
+                            <li><b>Inheritance:</b> Both <code>Patient</code> and <code>Doctor</code> inherit from <code>Person</code>, gaining its attributes while adding their specific traits (Medical History vs. Specialization).</li>
+                            <li><b>Polymorphism:</b> The abstract <code>getRole()</code> method guarantees that subclasses define their own identity.</li>
+                        </ul>
+                    </div>
+                    <div class="code-block">
+                        <pre><code class="language-java">public abstract class Person {
+    private int id;
+    private String name;
+    
+    // Encapsulation applied
+    public Person(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+    public abstract String getRole(); 
+}
+
+public class Doctor extends Person {
+    private String specialization;
+
+    public Doctor(int id, String name, String spec) {
+        super(id, name);
+        this.specialization = spec;
+    }
+    
+    @Override
+    public String getRole() { 
+        return "Doctor"; 
+    }
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide-2">
+                <div class="member-info">
+                    OPERATIVE: Harvey Hany Makram [2100914] <br> SECTOR: Interfaces & Generic Sorting
+                </div>
+                <div class="content-split">
+                    <div class="explanation">
+                        <h3 style="color: var(--neon-pink)">Objective: Implement Grading Requirements</h3>
+                        <p>This module secures the points for Interface usage and the mandatory Generic Sort functionality.</p>
+                        <ul>
+                            <li><b>Interface Requirement:</b> We implemented the <code>Payable</code> interface to decouple fee calculation logic. The <code>Appointment</code> class implements this to calculate session costs dynamically.</li>
+                            <li><b>Generic Sort:</b> The bold entity requirement was fulfilled by making the <code>Patient</code> class implement <code>Comparable&lt;Patient&gt;</code>.</li>
+                            <li><b>Polymorphic Sorting:</b> By overriding the <code>compareTo</code> method, we enabled alphabetical sorting of the entire patient registry using <code>Collections.sort()</code>.</li>
+                        </ul>
+                    </div>
+                    <div class="code-block">
+                        <pre><code class="language-java">// 1. Interface implementation
+public interface Payable {
+    double calculateFee();
+}
+
+// 2. Generic Sort implementation
+public class Patient extends Person 
+       implements Comparable&lt;Patient&gt; {
+    
+    private String medicalHistory;
+
+    @Override
+    public int compareTo(Patient other) {
+        // Sorts alphabetically by name
+        return this.getName()
+            .compareToIgnoreCase(other.getName());
+    }
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide-3">
+                <div class="member-info">
+                    OPERATIVE: Abanoub Medhat Raouf [2200588] <br> SECTOR: Controllers & Exception Handling
+                </div>
+                <div class="content-split">
+                    <div class="explanation">
+                        <h3 style="color: var(--neon-pink)">Objective: System Logic & Safety</h3>
+                        <p>This sector manages the core logic of the clinic, linking objects together and intercepting invalid operations to satisfy the Exception Handling rubric.</p>
+                        <ul>
+                            <li><b>Data Management:</b> The <code>ClinicController</code> acts as the brain, maintaining <code>List</code> collections for Patients, Doctors, and Appointments.</li>
+                            <li><b>Custom Exceptions:</b> Created <code>ScheduleConflictException</code>, thrown when a booking overlaps with an existing time slot for a specific doctor.</li>
+                            <li><b>Validation:</b> The <code>bookAppointment</code> method iterates through existing records to prevent double-booking, ensuring system integrity.</li>
+                        </ul>
+                    </div>
+                    <div class="code-block">
+                        <pre><code class="language-java">// Custom Exception Class
+public class ScheduleConflictException extends Exception {
+    public ScheduleConflictException(String msg) {
+        super(msg);
+    }
+}
+
+// Controller Logic
+public void bookAppointment(Patient p, Doctor d, String time) 
+       throws ScheduleConflictException {
+       
+    for (Appointment apt : appointments) {
+        if (apt.getDoctor().getId() == d.getId() 
+            && apt.getTimeSlot().equals(time)) {
+            throw new ScheduleConflictException(
+                "Doctor already booked at " + time);
+        }
+    }
+    appointments.add(new Appointment(p, d, time));
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide-4">
+                <div class="member-info">
+                    OPERATIVE: Ziad Shady Mohieeldien [2100305] <br> SECTOR: UI & JUnit Testing (Bonus)
+                </div>
+                <div class="content-split">
+                    <div class="explanation">
+                        <h3 style="color: var(--neon-pink)">Objective: Interaction & Quality Assurance</h3>
+                        <p>The final layer connects the user to the system via UI and secures the bonus grade through automated unit testing.</p>
+                        <ul>
+                            <li><b>User Interface:</b> Developed a Swing-based GUI with <code>JTabbedPane</code> to separate Dashboard, Patient Registry, and Scheduling. It connects directly to the Controller to render data.</li>
+                            <li><b>Error UI:</b> Exceptions from the controller are caught and displayed to the user via <code>JOptionPane</code> error dialogs.</li>
+                            <li><b>JUnit Bonus:</b> Wrote standard Unit Tests to automatically verify that the Generic Sorting logic and Patient initialization function exactly as intended.</li>
+                        </ul>
+                    </div>
+                    <div class="code-block">
+                        <pre><code class="language-java">// JUnit 4 Testing Example
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class PatientTest {
+    
+    @Test
+    public void testGenericSorting() { 
+        List&lt;Patient&gt; list = new ArrayList&lt;&gt;();
+        list.add(new Patient(1, "Zane"));
+        list.add(new Patient(2, "Alice"));
+        
+        Collections.sort(list); // Trigger compareTo
+        
+        // Asserts Alice moved to index 0
+        assertEquals("Alice", list.get(0).getName());
+    }
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <button id="prev-btn" disabled>&lt; SYS.PREV</button>
+            <input type="range" id="slide-slider" min="1" max="4" value="1">
+            <button id="next-btn">SYS.NEXT &gt;</button>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+
+    <script>
+        const totalSlides = 4;
+        let currentSlide = 1;
+
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const slider = document.getElementById('slide-slider');
+        const counterText = document.getElementById('slide-counter');
+
+        function updatePresentation() {
+            // Hide all slides
+            document.querySelectorAll('.slide').forEach(slide => {
+                slide.classList.remove('active');
+            });
+
+            // Show current slide
+            document.getElementById(`slide-${currentSlide}`).classList.add('active');
+
+            // Update UI elements
+            counterText.textContent = `${currentSlide} / ${totalSlides}`;
+            slider.value = currentSlide;
+
+            // Manage button states
+            prevBtn.disabled = currentSlide === 1;
+            nextBtn.disabled = currentSlide === totalSlides;
+        }
+
+        // Event Listeners for Buttons
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 1) {
+                currentSlide--;
+                updatePresentation();
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                updatePresentation();
+            }
+        });
+
+        // Event Listener for Slider
+        slider.addEventListener('input', (e) => {
+            currentSlide = parseInt(e.target.value);
+            updatePresentation();
+        });
+
+        // Initialize
+        updatePresentation();
+    </script>
+
+</body>
+
+</html>
